@@ -35,7 +35,11 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "node_module/bootstrap/dist/css/bootstrap.min.css"
+            ],
+            "scripts": [
+              "node_module/bootstrap/dist/js/bootstrap.bundle.jd"
             ]
           },
           "configurations": {
