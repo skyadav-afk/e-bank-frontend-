@@ -1,1 +1,53 @@
-<p>customers works!</p>
+<div class="container my-4">
+  <ng-container *ngIf="customers | async as listCustomers; else failureOrLoading">
+    <div class="card shadow-sm rounded-4 border-0">
+      <div class="card-header bg-primary text-white rounded-top-4 fw-semibold fs-5">
+        🧑‍💼 Customers
+      </div>
+      <div class="card-body p-4">
+        <form *ngIf="searchFormGroup" [formGroup]="searchFormGroup" (ngSubmit)="handleSearchCustomers()" class="mb-4">
+          <div class="input-group">
+            <span class="input-group-text bg-light">Keyword</span>
+            <input type="text" formControlName="keyword" class="form-control" placeholder="Search customers...">
+            <button type="submit" class="btn btn-info">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </form>
+
+        <div class="table-responsive rounded-3 shadow-sm">
+          <table class="table table-hover table-striped align-middle text-center mb-0">
+            <thead class="table-light">
+            <tr>
+              <th scope="col">#ID</th>
+              <th scope="col">Full Name</th>
+              <th scope="col">Email Address</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let c of listCustomers">
+              <td>{{ c.id }}</td>
+              <td>{{ c.name }}</td>
+              <td>{{ c.email }}</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #failureOrLoading>
+    <ng-container *ngIf="errorMessage; else loading">
+      <div class="alert alert-danger mt-3 text-center">
+        {{ errorMessage }}
+      </div>
+    </ng-container>
+    <ng-template #loading>
+      <div class="text-center my-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2">Loading customers...</p>
+      </div>
+    </ng-template>
+  </ng-template>
+</div>
