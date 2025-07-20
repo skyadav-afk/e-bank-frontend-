@@ -4,11 +4,14 @@ import {Home} from './home/home';
 import {Accounts} from './accounts/accounts';
 import {Customers} from './customers/customers';
 import {Insights} from './insights/insights';
+import {NewCustomer} from './new-customer/new-customer';
 
 const routes: Routes = [
   { path: '', component: Home},
   { path: 'accounts', component: Accounts },
   { path: 'customers', component: Customers },
+  { path: 'new-customer', component: NewCustomer },
+  { path: 'update-customer/:id', component: NewCustomer },
   { path: 'insights', component: Insights },
 ];
 

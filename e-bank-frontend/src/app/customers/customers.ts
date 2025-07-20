@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {Customer} from '../services/customer';
-import {catchError, Observable, throwError} from 'rxjs';
+import {catchError, map, Observable, throwError} from 'rxjs';
 import {CustomerModel} from '../model/customer.model';
 import {FormBuilder, FormGroup} from '@angular/forms';
 
@@ -34,6 +34,25 @@ export class Customers implements OnInit {
       })
     )
   }
+
+  handleDeleteCustomer(c: CustomerModel) {
+    let conf = confirm("Are you sure you want to delete this customer?");
+    if (!confirm) return
+    this.customer.deleteCustomer(c.id).subscribe(
+      {
+        next: (resp) =>{
+          this.customers=this.customers.pipe(
+             map(data=>{
+               let index = data.indexOf(c);
+               data.slice(index, 1);
+               return data;
+             })
+          );
+        },
+        error : error => console.log(error)
+      }
+    )
+  }
     //  methode 1
     // this.http.get("http://localhost:8085/customers").subscribe({
     //   next: data => {
@@ -59,6 +78,7 @@ export class Customers implements OnInit {
     //    console.log('Customer fetch complete');
     //   }
     //  });
+
 
 
 }

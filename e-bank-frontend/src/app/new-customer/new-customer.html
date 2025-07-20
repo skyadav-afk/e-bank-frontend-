@@ -1,1 +1,42 @@
-<p>new-customer works!</p>
+<div class="container my-5">
+  <div class="card shadow-sm rounded-4 border-0 col-md-6 offset-md-3">
+    <div class="card-header bg-success text-white rounded-top-4 fw-semibold fs-5">
+      👤 Customer
+    </div>
+    <div class="card-body p-4">
+      <form [formGroup]="newCustomerForm" (ngSubmit)="handleSaveCustomer()">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-person-fill"></i> Name
+          </label>
+          <input type="text" formControlName="name" class="form-control" placeholder="Enter full name">
+          @if(newCustomerForm.controls['name'].touched &&
+              newCustomerForm.controls['name'].errors &&
+              newCustomerForm.controls['name'].errors!['required']){
+            <span class="text-danger">
+              Name is Required
+            </span>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-envelope-fill"></i> Email
+          </label>
+          <input type="email" formControlName="email" class="form-control" placeholder="Enter email address">
+          @if(newCustomerForm.controls['email'].touched &&
+              newCustomerForm.controls['email'].errors &&
+              newCustomerForm.controls['email'].errors!['email']){
+            <span class="text-danger">
+              Email is not Valid
+            </span>
+          }
+        </div>
+        <div class="text-end">
+          <button [disabled]="!newCustomerForm.valid"  type="submit" class="btn btn-success px-4">
+            <i class="bi bi-save"></i> Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
