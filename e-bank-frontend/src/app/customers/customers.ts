@@ -3,6 +3,7 @@ import {Customer} from '../services/customer';
 import {catchError, map, Observable, throwError} from 'rxjs';
 import {CustomerModel} from '../model/customer.model';
 import {FormBuilder, FormGroup} from '@angular/forms';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-customers',
@@ -18,7 +19,9 @@ export class Customers implements OnInit {
   customers! : Observable<Array<CustomerModel>>
   errorMessage! : string;
   searchFormGroup!: FormGroup;
-  constructor(private customer:Customer , private formBuilder: FormBuilder) {}
+  constructor(private customer:Customer ,
+              private formBuilder: FormBuilder,
+              private router: Router, ) {}
   ngOnInit(): void {
     this.searchFormGroup = this.formBuilder.group({
       keyword : this.formBuilder.control("")
@@ -52,6 +55,9 @@ export class Customers implements OnInit {
         error : error => console.log(error)
       }
     )
+  }
+  handleCustomerAccounts(customer: CustomerModel) {
+    this.router.navigateByUrl('customer-accounts/'+customer.id, {state:customer});
   }
     //  methode 1
     // this.http.get("http://localhost:8085/customers").subscribe({

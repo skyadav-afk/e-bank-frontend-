@@ -34,8 +34,11 @@
                 <button class="btn btn-sm btn-success me-2" [routerLink]="['/update-customer', c.id]">
                   <i class="bi bi-pencil-fill"></i>
                 </button>
-                <button class="btn btn-sm btn-danger" (click)="handleDeleteCustomer(c)">
+                <button class="btn btn-sm btn-danger me-2" (click)="handleDeleteCustomer(c)">
                   <i class="bi bi-trash-fill"></i>
+                </button>
+                <button class="btn btn-sm btn-success" (click)="handleCustomerAccounts(c)">
+                  Accounts
                 </button>
               </td>
             </tr>

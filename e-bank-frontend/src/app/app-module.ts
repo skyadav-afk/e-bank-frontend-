@@ -11,6 +11,7 @@ import { Insights } from './insights/insights';
 import { provideHttpClient } from '@angular/common/http';
 import {ReactiveFormsModule} from '@angular/forms';
 import { NewCustomer } from './new-customer/new-customer';
+import { CustomerAccounts } from './customer-accounts/customer-accounts';
 
 
 @NgModule({
@@ -21,7 +22,8 @@ import { NewCustomer } from './new-customer/new-customer';
     Customers,
     Accounts,
     Insights,
-    NewCustomer
+    NewCustomer,
+    CustomerAccounts
   ],
   imports: [
     BrowserModule,

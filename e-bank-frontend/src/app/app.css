@@ -1,0 +1,4 @@
+.content-wrapper {
+  margin-left: 250px; /* must match sidebar width */
+  width: calc(100% - 250px);
+}
