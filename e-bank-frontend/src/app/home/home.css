@@ -1,0 +1,104 @@
+/* General container spacing */
+.container-fluid {
+  padding: 2rem 3rem;
+  background-color: #f8f9fa; /* Light background */
+  min-height: 100vh;
+}
+
+/* Welcome banner */
+.bg-primary {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  box-shadow: 0 4px 15px rgb(0 123 255 / 0.4);
+}
+
+.bg-primary h2 {
+  font-weight: 700;
+  font-size: 2.5rem;
+}
+
+.bg-primary p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Overview cards */
+.card {
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Icons in cards */
+.card .fas {
+  opacity: 0.85;
+}
+
+/* Quick Actions buttons */
+.btn-group .btn {
+  min-width: 140px;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-group .btn:hover {
+  color: #fff !important;
+}
+
+/* Recent Activity list */
+.list-group-item {
+  font-size: 1rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.list-group-item:hover {
+  background-color: #f1f3f5;
+}
+
+/* Badges */
+.badge {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45em 0.9em;
+}
+
+/* System Notifications */
+.list-group-item i {
+  font-size: 1.2rem;
+}
+
+/* Bank Tips */
+#bankTips li {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+  color: #343a40;
+}
+
+.card-header.bg-light {
+  background-color: #e9ecef !important;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 1rem 1.5rem;
+  }
+
+  .btn-group .btn {
+    min-width: 100%;
+  }
+
+  .row > [class*='col-'] {
+    margin-bottom: 1rem;
+  }
+}
