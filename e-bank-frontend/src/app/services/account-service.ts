@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../environments/environment';
-import {AccountDetails} from '../model/account.model';
+import {AccountDetails, AccountModel} from '../model/account.model';
 import {Observable} from 'rxjs';
+import {CustomerModel} from '../model/customer.model';
 
 @Injectable({
   providedIn: 'root'
@@ -24,5 +25,9 @@ export class AccountService {
 
   public transfer (accountId : string, toAccountId : string, amount : number){
     return this.http.post(environment.backendHost+"/account/"+accountId+"/transfer?toAccountId="+toAccountId+"&amount="+amount,null);
+  }
+
+  public getAccountsByCustomer(customerId : string ):Observable<Array<AccountModel>>{
+    return this.http.get<Array<AccountModel>>(environment.backendHost+"/accounts/"+customerId);
   }
 }

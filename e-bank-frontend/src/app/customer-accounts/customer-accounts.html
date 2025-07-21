@@ -1,3 +1,90 @@
-<div class="container">
-  {{customer | json}}
-</div>
+<ng-container *ngIf="accounts | async as accountList;">
+  <div class="container my-4">
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+      <!-- Header with title and export dropdown -->
+      <div class="card-header bg-gradient bg-primary text-white rounded-top-4 d-flex align-items-center justify-content-between">
+        <h5 class="mb-0">🏦 Accounts of {{ customer.name }}</h5>
+        <div class="dropdown">
+          <button class="btn btn-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            ⬇️ Export
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" (click)="downloadAsPDF(accountList)">📄 PDF</a></li>
+            <li><a class="dropdown-item" (click)="downloadCSV(accountList)">📊 CSV</a></li>
+            <li><a class="dropdown-item" (click)="downloadJSON(accountList)">🛠 JSON</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="card-body p-4">
+        <ng-container *ngIf="accounts | async as accountList; else loading">
+          <div *ngIf="accountList.length > 0; else noAccounts">
+            <div class="row g-4">
+              <div class="col-md-6" *ngFor="let acc of accountList">
+                <div class="card border-start border-4 rounded-4 shadow-sm"
+                     [ngClass]="{
+                     'border-warning': acc.status === 'CREATED',
+                     'border-success': acc.status === 'ACTIVATED',
+                     'border-danger': acc.status === 'SUSPENDED'
+                   }">
+                  <div class="card-body">
+                    <h5 class="card-title d-flex justify-content-between">
+                      <span>💳 {{ acc.accountType }}</span>
+                      <span
+                        class="badge"
+                        [ngClass]="{
+                        'bg-warning text-dark': acc.status === 'CREATED',
+                        'bg-success': acc.status === 'ACTIVATED',
+                        'bg-danger': acc.status === 'SUSPENDED'
+                      }">
+                      {{ acc.status }}
+                    </span>
+                    </h5>
+                    <div class="mb-2 d-flex justify-content-between">
+                      <span><strong>Account ID:</strong></span>
+                      <code class="text-muted">{{ acc.id }}</code>
+                    </div>
+                    <div class="mb-2 d-flex justify-content-between">
+                      <span><strong>Balance:</strong></span>
+                      <span class="text-success fw-semibold">{{ acc.balance | number:'1.2-2' }} MAD</span>
+                    </div>
+                    <div class="mb-2 d-flex justify-content-between">
+                      <span><strong>Created:</strong></span>
+                      <span>{{ acc.createdAt | date:'mediumDate' }}</span>
+                    </div>
+                    <div *ngIf="acc.accountType === 'SavingAccount'" class="d-flex justify-content-between">
+                      <span><strong>Interest Rate:</strong></span>
+                      <span>{{ acc.interestRate }}%</span>
+                    </div>
+                    <div *ngIf="acc.accountType === 'CurrentAccount'" class="d-flex justify-content-between">
+                      <span><strong>Overdraft:</strong></span>
+                      <span>{{ acc.overdraft }} MAD</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Loading spinner -->
+        <ng-template #loading>
+          <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-2">Loading accounts...</p>
+          </div>
+        </ng-template>
+
+        <!-- No accounts found -->
+        <ng-template #noAccounts>
+          <div class="alert alert-warning text-center" role="alert">
+            No accounts found for this customer.
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</ng-container>
+

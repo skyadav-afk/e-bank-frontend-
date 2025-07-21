@@ -18,3 +18,20 @@ export interface AccountOperation {
   type:          string;
   description:   string;
 }
+
+export interface AccountModel {
+  id:            string;
+  balance:       number;
+  createdAt:     Date;
+  status:        string;
+  customerDTO:   CustomerDTO;
+  accountType:   string;
+  interestRate?: number;
+  overdraft?:    number;
+}
+
+export interface CustomerDTO {
+  id:    number;
+  name:  string;
+  email: string;
+}

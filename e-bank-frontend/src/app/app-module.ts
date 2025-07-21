@@ -23,7 +23,7 @@ import { CustomerAccounts } from './customer-accounts/customer-accounts';
     Accounts,
     Insights,
     NewCustomer,
-    CustomerAccounts
+    CustomerAccounts,
   ],
   imports: [
     BrowserModule,
