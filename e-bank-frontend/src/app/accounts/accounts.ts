@@ -3,6 +3,9 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {AccountService} from '../services/account-service';
 import {catchError, Observable, throwError} from 'rxjs';
 import {AccountDetails} from '../model/account.model';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-accounts',
@@ -19,7 +22,7 @@ export class Accounts  implements OnInit {
   operationsFormGroup!: FormGroup;
   errorMessage! : string;
 
-  constructor(private formBuilder: FormBuilder, private accountService: AccountService) {}
+  constructor(private formBuilder: FormBuilder, private accountService: AccountService ) {}
   ngOnInit(): void {
     this.accountFormGroup=this.formBuilder.group({
       accountId: this.formBuilder.control('', [Validators.required]),
@@ -92,5 +95,68 @@ export class Accounts  implements OnInit {
         }
       )
     }
+  }
+
+
+
+  downloadStatement(accountDetails: any) {
+    const doc = new jsPDF();
+
+    // 🧾 Header
+    doc.setFontSize(16);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Account Statement', 14, 15);
+
+    // 📌 Account Information
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'normal');
+    let infoStartY = 25;
+    const lineHeight = 7;
+
+    const infoItems = [
+      ['Account Holder:', accountDetails.customerName],
+      ['Account ID:', accountDetails.accountId],
+      ['Account Type:', accountDetails.accountType],
+      ['Status:', accountDetails.status],
+      ['Created On:', formatDate(accountDetails.createdAt, 'dd/MM/yyyy', 'en-US')],
+      ['Balance:', `${accountDetails.balance.toFixed(2)} MAD`]
+    ];
+
+    infoItems.forEach(([label, value]) => {
+      doc.setFont('helvetica', 'bold');
+      doc.text(label, 14, infoStartY);
+      doc.setFont('helvetica', 'normal');
+      doc.text(String(value), 60, infoStartY);
+      infoStartY += lineHeight;
+    });
+
+    // 📊 Transactions Table
+    const tableStartY = infoStartY + 5;
+    const rows = accountDetails.accountOperationDTOs.map((op: any) => [
+      op.id,
+      formatDate(op.operationDate, 'dd/MM/yyyy', 'en-US'),
+      formatDate(op.operationDate, 'HH:mm:ss', 'en-US'),
+      op.type,
+      `${op.amount.toFixed(2)} MAD`,
+      op.description || '-'
+    ]);
+
+    autoTable(doc, {
+      startY: tableStartY,
+      head: [['#', 'Date', 'Time', 'Type', 'Amount', 'Description']],
+      body: rows,
+      headStyles: {
+        fillColor: [0, 123, 255], // Bootstrap Primary
+        textColor: 255,
+        fontStyle: 'bold'
+      },
+      styles: {
+        fontSize: 10
+      }
+    });
+
+    // 💾 Save PDF
+    const fileName = `statement_${accountDetails.accountId}.pdf`;
+    doc.save(fileName);
   }
 }

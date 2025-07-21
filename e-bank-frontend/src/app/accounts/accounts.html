@@ -8,30 +8,48 @@
         </div>
         <div class="card-body">
           <ul class="list-unstyled mb-0">
-            <li><strong>Account Holder : </strong> John Doe</li>
-            <li><strong>Account Type : </strong> Checking</li>
-            <li><strong>Status : </strong> <span class="badge bg-success">Active</span></li>
-            <li><strong>Created On : </strong> 15/07/2023</li>
+            <ng-container *ngIf="accountObservable | async as accountDetails;">
+              <li><strong>Account Holder : </strong>{{ accountDetails.customerName }}</li>
+              <li><strong>Account Type : </strong>{{ accountDetails.accountType }}</li>
+              @if( accountDetails.status==='CREATED'){
+                <li><strong>Status : </strong> <span class="badge bg-warning text-dark">{{ accountDetails.status }}</span></li>
+              }
+              @else if (accountDetails.status==='ACTIVATED'){
+                <li><strong>Status : </strong> <span class="badge bg-success">{{ accountDetails.status }}</span></li>
+              }
+              @else if(accountDetails.status==='SUSPENDED') {
+                <li><strong>Status : </strong> <span class="badge bg-danger">{{ accountDetails.status }}</span></li>
+              }
+              <li><strong>Created On : </strong> {{ accountDetails.createdAt | date : 'dd/MM/yyyy' }}</li>
+            </ng-container>
           </ul>
         </div>
       </div>
     </div>
 
     <!-- Balance Overview -->
-    <div class="col-md-6">
+
+
+
+    <div class="col-md-6" >
       <div class="card border-0 shadow rounded-4 bg-light-gradient">
         <div class="card-header bg-info text-white fw-bold rounded-top-4">
           <i class="bi bi-cash-coin me-2"></i> Balance Overview
         </div>
-        <div class="card-body d-flex justify-content-between align-items-center">
-          <div>
-            <h3 class="mb-0 text-success fw-bold">12,450.75 MAD</h3>
-            <small class="text-muted">Current balance</small>
+        <ng-container *ngIf="accountObservable | async as accountDetails">
+          <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="mb-0 text-success fw-bold">
+                {{ accountDetails.balance | number: '1.2-2' }} MAD
+              </h3>
+              <small class="text-muted">Current balance</small>
+            </div>
+            <button class="btn btn-outline-primary" (click)="downloadStatement(accountDetails)">
+              <i class="bi bi-download me-1"></i> Download Statement
+            </button>
           </div>
-          <button class="btn btn-outline-primary">
-            <i class="bi bi-download me-1"></i> Download Statement
-          </button>
-        </div>
+        </ng-container>
+
       </div>
     </div>
   </div>
