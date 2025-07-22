@@ -1,4 +1,11 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
+import {Observable} from 'rxjs';
+import {CustomerModel} from '../model/customer.model';
+import {Customer} from '../services/customer';
+import {AccountModel} from '../model/account.model';
+import {AccountService} from '../services/account-service';
+import {OperationModel} from '../model/operation.model';
+import {OperationService} from '../services/operation-service';
 
 @Component({
   selector: 'app-home',
@@ -6,6 +13,34 @@ import { Component } from '@angular/core';
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
-export class Home {
+export class Home implements OnInit {
 
+  customers! : Observable<Array<CustomerModel>>
+  accounts! : Observable<Array<AccountModel>>
+  operations! : Observable<Array<OperationModel>>
+  totalCredit: number = 0;
+  totalDebit: number = 0;
+  netRevenue: number = 0;
+  constructor(private customer:Customer ,
+              private accountService:AccountService,
+              private operationService:OperationService,) {
+  }
+  ngOnInit(): void {
+    this.customers=this.customer.getCustomers();
+    this.accounts=this.accountService.getAllAccounts()
+    this.operations=this.operationService.getAllOperations()
+    this.operations.subscribe(operations => {
+      this.totalCredit=operations
+        .filter(operation => operation.type === 'CREDIT')
+        .reduce((sum, operation) => sum + operation.amount, 0);
+
+      this.totalDebit = operations
+        .filter(operation => operation.type === 'DEBIT')
+        .reduce((sum, operation) => sum + operation.amount, 0);
+
+      this.netRevenue = this.totalCredit - this.totalDebit;
+    })
+
+
+}
 }

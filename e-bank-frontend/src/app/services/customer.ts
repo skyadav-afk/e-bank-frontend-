@@ -9,6 +9,7 @@ import {environment} from '../environments/environment';
 })
 export class Customer {
   constructor(private http:HttpClient) {}
+
   public getCustomers() : Observable<Array<CustomerModel>> {
     return this.http.get<Array<CustomerModel >>(environment.backendHost+"/customers");
   }

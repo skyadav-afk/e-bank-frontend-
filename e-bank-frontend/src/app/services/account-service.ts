@@ -15,6 +15,10 @@ export class AccountService {
     return this.http.get<AccountDetails>(environment.backendHost+"/account/"+accountId+"/pageOperations?page="+page+"&size="+size);
   }
 
+  public getAllAccounts() : Observable<Array<AccountModel>> {
+    return this.http.get<Array<AccountModel>>(environment.backendHost+"/accounts");
+  }
+
   public debit (accountId : string, amount : number, description : string){
     return this.http.post(environment.backendHost+"/account/"+accountId+"/debit?amount="+amount+"&description="+description,null);
   }
