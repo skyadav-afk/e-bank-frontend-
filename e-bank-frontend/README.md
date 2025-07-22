@@ -1,59 +1,134 @@
-# EBankFrontend
+# 💳 E-Bank Frontend (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.4.
+This is the frontend for the **E-Bank Management System**, a modern e-banking application built with **Angular**. It connects to a Spring Boot REST API backend to provide comprehensive customer and account management features.
 
-## Development server
+> ⚠️ This frontend is a **Work In Progress**. Features like the **Insights dashboard (charts/analytics)** and **Authentication** are still being developed.
 
-To start a local development server, run:
+---
+
+## 🔗 Backend Repository
+
+👉 [e-bank-backend-springboot (Spring Boot API)](https://github.com/YOUHAD08/e-bank-backend-springboot.git)
+
+Make sure to run the backend first before launching the frontend.
+
+---
+
+## 📁 Project Structure
+
+![E-Bank Frontend Demo](src/assets/project-structure.png)
+
+---
+
+## 🚀 Features
+
+### ✅ Implemented
+
+- **Customer Management**
+  - View, add, update (via modal), and delete customers
+
+- **Account Management**
+  - List all accounts
+  - View paginated operations
+  - Perform debit, credit, and transfer operations
+  - View accounts by customer
+
+- **UI/UX Enhancements**
+  - Modern UI with sidebar navigation (`NavbarComponent`)
+  - Bootstrap + FontAwesome styling
+  - Modal-based editing (instead of full routing)
+
+- **Backend Connectivity**
+  - Environment-based base URL from `environment.ts`
+
+---
+
+## 🔄 Work In Progress
+
+- **📊 Insights Page (`InsightsComponent`)**
+  - Will display charts and analytics (bar, pie, line)
+
+- **🔐 Authentication**
+  - Login, session handling, JWT token management (planned)
+
+---
+
+## 🌐 Routing
+
+| Route                     | Component                  | Description                                 |
+|---------------------------|----------------------------|---------------------------------------------|
+| `/`                       | `HomeComponent`            | Landing page                                |
+| `/customers`              | `CustomersComponent`       | List of customers                           |
+| `/new-customer`           | `NewCustomerComponent`     | Add new customer                            |
+| `modal popup (no route)`  | `UpdateCustomerComponent`  | Edit customer (in-place modal)              |
+| `/accounts`               | `AccountsComponent`        | View all accounts and operations            |
+| `/customer-accounts/:id`  | `CustomerAccountsComponent`| Accounts for a specific customer            |
+| `/insights`               | `InsightsComponent`        | (WIP) Charts and data visualizations        |
+
+---
+
+## 📦 Models
+
+Located in `model/`, includes:
+
+- `CustomerModel`, `AccountModel`, `OperationModel`, `AccountDetails`, `AccountOperation`
+- Enums: `CustomerName`, `Type`, `Description`
+
+---
+
+## 🧱 Tech Stack
+
+| Layer        | Technology                     |
+|--------------|--------------------------------|
+| Frontend     | Angular                        |
+| Backend      | Spring Boot (REST API)         |
+| UI Framework | Bootstrap, FontAwesome         |
+| Charts       | *(Planned)* Chart.js / ng2-charts |
+| HTTP Client  | Angular `HttpClient`           |
+
+---
+
+## 🛠️ Setup
+
+### Prerequisites
+
+- Node.js v18+
+- Angular CLI (`npm install -g @angular/cli`)
+
+### Run Frontend
 
 ```bash
-ng serve
-```
+  # Clone frontend
+  git clone https://github.com/YOUHAD08/e-bank-frontend.git
+  cd e-bank-frontend
+  
+  # Install dependencies
+  npm install
+  
+  # Start the dev server
+  ng serve
+  ```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## ⚙️ Environment Configuration
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+File: `src/environments/environment.ts`
 
 ```bash
-ng build
-```
+  export const environment = {
+    production: false,
+    backendHost: "http://localhost:8085"
+  };
+  ```
+Make sure the backend is running on the same port (8085) or update the host accordingly.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 📽️ Project Overview
+![E-Bank Frontend Demo](src/assets/e-bank-demo.gif)
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+---
+## 👨‍💻 Author
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+YOUHAD Ayoub
+GitHub: @YOUHAD08
