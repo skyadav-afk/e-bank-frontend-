@@ -16,7 +16,7 @@ Make sure to run the backend first before launching the frontend.
 
 ## 📁 Project Structure
 
-![E-Bank Frontend Demo](src/assets/project-structure.png)
+![E-Bank Frontend Demo](e-bank-frontend/src/assets/project-structure.png)
 
 ---
 
@@ -125,7 +125,7 @@ Make sure the backend is running on the same port (8085) or update the host acco
 ---
 
 ## 📽️ Project Overview
-![E-Bank Frontend Demo](src/assets/e-bank-demo.gif)
+![E-Bank Frontend Demo](e-bank-frontend/src/assets/e-bank-demo.gif)
 
 ---
 ## 👨‍💻 Author
