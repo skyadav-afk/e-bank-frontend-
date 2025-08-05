@@ -26,8 +26,8 @@ export interface AccountModel {
   status:        string;
   customerDTO:   CustomerDTO;
   accountType:   string;
-  interestRate?: number;
-  overdraft?:    number;
+  interestRate: number;
+  overdraft:    number;
 }
 
 export interface CustomerDTO {

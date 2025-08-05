@@ -1,1 +1,58 @@
-<p>insights works!</p>
+<div class="dashboard-container">
+  <!-- Top Summary Cards -->
+  <div class="top-row">
+    <div class="card saving-card">
+      <span class="label">💰 SAVING</span>
+      <span class="value">{{ savingCount }}</span>
+    </div>
+    <div class="card current-card">
+      <span class="label">🏦 CURRENT</span>
+      <span class="value">{{ currentCount }}</span>
+    </div>
+    <div class="card debit-card">
+      <span class="label">⬆️ DEBIT</span>
+      <span class="value">{{ debitCount }}</span>
+    </div>
+    <div class="card credit-card">
+      <span class="label">⬇️ CREDIT</span>
+      <span class="value">{{ creditCount }}</span>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Grid -->
+  <div class="main-grid">
+    <!-- Left Column -->
+    <div class="left-column">
+      <!-- Top Charts -->
+      <div class="top-charts">
+        <div class="chart-box wide-chart">
+          <span class="dashboard-title">📈 Credits vs Debits Over Time</span>
+          <canvas id="creditDebitPerMonth"></canvas>
+        </div>
+        <div class="chart-box donut-chart">
+          <span class="dashboard-title">🍩 Balance by Status</span>
+          <canvas id="balanceByStatus"></canvas>
+        </div>
+      </div>
+
+      <!-- Bottom Charts -->
+      <div class="bottom-charts">
+        <div class="geo-map">
+          <span class="dashboard-title">🗺️ Geographical Map</span>
+          <div class="map-placeholder">Map placeholder</div>
+        </div>
+        <div class="chart-box bar-chart">
+          <span class="dashboard-title">🏆 Top Customers by Balance</span>
+          <canvas id="topCustomersByBalance"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-column">
+      <div class="status-card created">🟢<br>CREATED<br><strong>{{ createdCount }}</strong></div>
+      <div class="status-card suspended">🟡<br>SUSPENDED<br><strong>{{ suspendedCount }}</strong></div>
+      <div class="status-card activated">🔵<br>ACTIVATED<br><strong>{{ activatedCount }}</strong></div>
+    </div>
+  </div>
+</div>

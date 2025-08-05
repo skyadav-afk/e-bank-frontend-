@@ -21,7 +21,6 @@ import { CustomerAccounts } from './customer-accounts/customer-accounts';
     Home,
     Customers,
     Accounts,
-    Insights,
     NewCustomer,
     CustomerAccounts,
   ],

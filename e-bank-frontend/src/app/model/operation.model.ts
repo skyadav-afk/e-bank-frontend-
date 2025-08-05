@@ -3,20 +3,9 @@ export interface OperationModel {
   operationDate: Date;
   amount:        number;
   type:          Type;
-  description:   Description;
+  description:   string;
   accountId:     string;
-  customerName:  CustomerName;
-}
-
-export enum CustomerName {
-  Ayoub = "Ayoub",
-  Khalid = "Khalid",
-  Yasmine = "Yasmine",
-}
-
-export enum Description {
-  Credit = "Credit",
-  Debit = "Debit",
+  customerName:  string;
 }
 
 export enum Type {
