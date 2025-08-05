@@ -1,10 +1,22 @@
 import { AfterViewInit, Component } from '@angular/core';
 import { Chart, ChartType, registerables } from 'chart.js';
+import * as L from 'leaflet';
 import * as _ from 'lodash';
 import { AccountService } from '../services/account-service';
 import { AccountModel } from '../model/account.model';
 import { OperationService } from '../services/operation-service';
 import { OperationModel } from '../model/operation.model';
+import { Customer } from '../services/customer';
+import {CustomerModel} from '../model/customer.model';
+
+const cityCoordinates: { [city: string]: [number, number] } = {
+  Casablanca: [33.5731, -7.5898],
+  Agadir: [30.4278, -9.5981],
+  Oujda: [34.6833, -1.9167],
+  Marrakech: [31.6295, -7.9811],
+  Rabat: [34.0209, -6.8416],
+  Tangier: [35.7595, -5.8339],
+};
 
 @Component({
   selector: 'app-insights',
@@ -12,7 +24,7 @@ import { OperationModel } from '../model/operation.model';
   styleUrls: ['./insights.css']
 })
 export class Insights implements AfterViewInit {
-  constructor(private accountService: AccountService, private operationService: OperationService) {}
+  constructor(private accountService: AccountService, private operationService: OperationService,private customerService : Customer) {}
   savingCount = 0;
   currentCount = 0;
   creditCount = 0;
@@ -20,6 +32,8 @@ export class Insights implements AfterViewInit {
   createdCount = 0;
   suspendedCount = 0;
   activatedCount = 0;
+
+  private map: L.Map | undefined;
   ngAfterViewInit(): void {
     Chart.register(...registerables);
     this.balanceByStatus();
@@ -29,6 +43,10 @@ export class Insights implements AfterViewInit {
     this.accountTypeCount(); //to transform it to card
     this.accountsByStatus();// to transform it to card
     this.operationCountByType(); // to transform it to card
+
+    // init map
+    this.initMap();
+    this.loadCustomerMarkers();
   }
 
 
@@ -220,4 +238,34 @@ export class Insights implements AfterViewInit {
 
     });
   } // number of account per status --> 3 card (CREATED vs SUSPENDED vs ACTIVATED)
+
+  private initMap(): void {
+    this.map = L.map('map').setView([33.5731, -7.5898], 6); // Center on Morocco
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(this.map);
+  }
+  private loadCustomerMarkers(): void {
+    this.customerService.getCustomers().subscribe((customers: CustomerModel[]) => {
+      const grouped = customers.reduce((acc, customer) => {
+        acc[customer.city] = acc[customer.city] || [];
+        acc[customer.city].push(customer);
+        return acc;
+      }, {} as { [city: string]: CustomerModel[] });
+
+      Object.entries(grouped).forEach(([city, customerList]) => {
+        const coords = cityCoordinates[city];
+        if (!coords) return;
+
+        const popupContent = customerList
+          .map(c => `<strong>${c.name}</strong><br>${c.email}`)
+          .join('<hr>');
+
+        L.marker(coords).addTo(this.map!)
+          .bindPopup(`<h4>${city}</h4>${popupContent}`);
+      });
+    });
+  }
+
 }
