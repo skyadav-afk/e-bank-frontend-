@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {jwtDecode} from 'jwt-decode';
+import {Router} from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class Auth {
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private router: Router) { }
 
   isAuthenticated: boolean = false;
   roles: any;
@@ -28,6 +29,7 @@ export class Auth {
     let jwtDecoded:any = jwtDecode(this.accessToken);
     this.username = jwtDecoded.sub;
     this.roles = jwtDecoded.scope;
+    window.localStorage.setItem('access-token', this.accessToken);
 
   }
 
@@ -35,6 +37,16 @@ export class Auth {
     this.isAuthenticated = false;
     this.accessToken = undefined;
     this.username = undefined;
-    this.roles=undefined;
+    this.roles=undefined
+    window.localStorage.removeItem('access-token');
+    this.router.navigateByUrl('/login');
+  }
+
+  loadJWTTokenFromLocalStorage() {
+    let token = window.localStorage.getItem('access-token');
+    if (token) {
+      this.loadProfile({'access-token': token});
+      this.router.navigateByUrl('/admin/home');
+    }
   }
 }

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
+import {Auth} from './services/auth';
 
 @Component({
   selector: 'app-root',
@@ -6,6 +7,13 @@ import { Component } from '@angular/core';
   standalone: false,
   styleUrl: './app.css'
 })
-export class App {
+export class App implements OnInit {
   protected title = 'e-bank-frontend';
+
+  constructor(private  authService:Auth) {
+  }
+  ngOnInit(): void {
+    this.authService.loadJWTTokenFromLocalStorage();
+  }
+
 }
