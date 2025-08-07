@@ -6,12 +6,16 @@ import { App } from './app';
 import { Navbar } from './navbar/navbar';
 import { Home } from './home/home';
 import { Customers } from './customers/customers';
-import { Accounts } from './accounts/accounts';
-import { Insights } from './insights/insights';
-import { provideHttpClient } from '@angular/common/http';
-import {ReactiveFormsModule} from '@angular/forms';
+import { Accounts } from './accounts/accounts'
+import {HTTP_INTERCEPTORS,HttpClientModule} from '@angular/common/http';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { NewCustomer } from './new-customer/new-customer';
 import { CustomerAccounts } from './customer-accounts/customer-accounts';
+import {AppHttpInterceptor} from './interceptors/app-http-interceptor';
+import {RouterModule} from '@angular/router';
+import {Login} from './login/login';
+import {AdminTemplate} from './admin-template/admin-template';
+
 
 
 @NgModule({
@@ -23,15 +27,24 @@ import { CustomerAccounts } from './customer-accounts/customer-accounts';
     Accounts,
     NewCustomer,
     CustomerAccounts,
+    Login,
+    AdminTemplate
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     ReactiveFormsModule,
+    RouterModule,
+    FormsModule,
+    HttpClientModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient()
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AppHttpInterceptor,
+      multi: true
+    }
   ],
   bootstrap: [App]
 })

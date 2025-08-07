@@ -57,7 +57,7 @@ export class Customers implements OnInit {
     )
   }
   handleCustomerAccounts(customer: CustomerModel) {
-    this.router.navigateByUrl('customer-accounts/'+customer.id, {state:customer});
+    this.router.navigateByUrl('/admin/customer-accounts/'+customer.id, {state:customer});
   }
     //  methode 1
     // this.http.get("http://localhost:8085/customers").subscribe({

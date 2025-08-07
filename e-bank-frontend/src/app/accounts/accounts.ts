@@ -14,7 +14,6 @@ import { formatDate } from '@angular/common';
   styleUrl: './accounts.css'
 })
 export class Accounts  implements OnInit {
-
   accountFormGroup!: FormGroup;
   currentPage =0;
   pageSize = 5;

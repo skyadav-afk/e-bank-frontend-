@@ -34,7 +34,7 @@
               <td class="text-capitalize">{{ c.name }}</td>
               <td><a href="mailto:{{ c.email }}" class="text-decoration-none">{{ c.email }}</a></td>
               <td>
-                <button class="btn btn-sm btn-outline-success me-2" [routerLink]="['/update-customer', c.id]" title="Edit Customer">
+                <button class="btn btn-sm btn-outline-success me-2" [routerLink]="['/admin/update-customer', c.id]" title="Edit Customer">
                   <i class="bi bi-pencil-square"></i>
                 </button>
                 <button class="btn btn-sm btn-outline-danger me-2" (click)="handleDeleteCustomer(c)" title="Delete Customer">

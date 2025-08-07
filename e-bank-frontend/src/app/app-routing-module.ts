@@ -6,15 +6,22 @@ import {Customers} from './customers/customers';
 import {Insights} from './insights/insights';
 import {NewCustomer} from './new-customer/new-customer';
 import {CustomerAccounts} from './customer-accounts/customer-accounts';
+import {Login} from './login/login';
+import {AdminTemplate} from './admin-template/admin-template';
 
 const routes: Routes = [
-  { path: '', component: Home},
-  { path: 'accounts', component: Accounts },
-  { path: 'customers', component: Customers },
-  { path: 'new-customer', component: NewCustomer },
-  { path: 'customer-accounts/:id', component: CustomerAccounts },
-  { path: 'update-customer/:id', component: NewCustomer },
-  { path: 'insights', component: Insights },
+
+  { path: 'login', component: Login},
+  {path : '', redirectTo:'/login', pathMatch:'full' },
+  { path: 'admin', component: AdminTemplate, children :[
+      { path: 'home', component: Home},
+      { path: 'accounts', component: Accounts },
+      { path: 'customers', component: Customers },
+      { path: 'new-customer', component: NewCustomer },
+      { path: 'customer-accounts/:id', component: CustomerAccounts },
+      { path: 'update-customer/:id', component: NewCustomer },
+      { path: 'insights', component: Insights },
+    ]},
 ];
 
 @NgModule({
