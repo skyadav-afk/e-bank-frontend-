@@ -6,6 +6,7 @@ import {AccountModel} from '../model/account.model';
 import {AccountService} from '../services/account-service';
 import {OperationModel} from '../model/operation.model';
 import {OperationService} from '../services/operation-service';
+import {Auth} from '../services/auth';
 
 @Component({
   selector: 'app-home',
@@ -23,7 +24,8 @@ export class Home implements OnInit {
   netRevenue: number = 0;
   constructor(private customer:Customer ,
               private accountService:AccountService,
-              private operationService:OperationService,) {
+              private operationService:OperationService,
+              protected authService:Auth) {
   }
   ngOnInit(): void {
     this.customers=this.customer.getCustomers();

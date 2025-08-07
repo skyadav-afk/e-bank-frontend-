@@ -8,19 +8,23 @@ import {NewCustomer} from './new-customer/new-customer';
 import {CustomerAccounts} from './customer-accounts/customer-accounts';
 import {Login} from './login/login';
 import {AdminTemplate} from './admin-template/admin-template';
+import {authenticationGuard} from './guards/authentication-guard';
+import {authorizationGuard} from './guards/authorization-guard';
+import {NotAuthorized} from './not-authorized/not-authorized';
 
 const routes: Routes = [
 
   { path: 'login', component: Login},
   {path : '', redirectTo:'/login', pathMatch:'full' },
-  { path: 'admin', component: AdminTemplate, children :[
+  { path: 'admin', component: AdminTemplate, canActivate: [authenticationGuard],children :[
       { path: 'home', component: Home},
       { path: 'accounts', component: Accounts },
-      { path: 'customers', component: Customers },
-      { path: 'new-customer', component: NewCustomer },
+      { path: 'customers', component: Customers ,canActivate: [authorizationGuard], data: { role: "ADMIN" }},
+      { path: 'new-customer', component: NewCustomer,canActivate: [authorizationGuard], data: { role: "ADMIN" } },
       { path: 'customer-accounts/:id', component: CustomerAccounts },
-      { path: 'update-customer/:id', component: NewCustomer },
-      { path: 'insights', component: Insights },
+      { path: 'update-customer/:id', component: NewCustomer,canActivate: [authorizationGuard] , data: { role: "ADMIN" }},
+      { path: 'insights', component: Insights,canActivate: [authorizationGuard] , data: { role: "ADMIN" }},
+      { path: 'notAuthorized', component: NotAuthorized },
     ]},
 ];
 

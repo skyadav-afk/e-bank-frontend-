@@ -12,7 +12,7 @@ export class Auth {
   isAuthenticated: boolean = false;
   roles: any;
   username: any;
-  accessToken!: string;
+  accessToken: any;
   public login(username: string, password: string) {
     let options = {
       headers: new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded')
@@ -29,5 +29,12 @@ export class Auth {
     this.username = jwtDecoded.sub;
     this.roles = jwtDecoded.scope;
 
+  }
+
+  logout() {
+    this.isAuthenticated = false;
+    this.accessToken = undefined;
+    this.username = undefined;
+    this.roles=undefined;
   }
 }

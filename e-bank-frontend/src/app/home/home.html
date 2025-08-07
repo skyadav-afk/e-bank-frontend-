@@ -64,17 +64,19 @@
   <div class="mb-4">
     <h4>Quick Actions</h4>
     <div class="btn-group gap-2 flex-wrap">
-      <a routerLink="/new-customer" class="btn btn-outline-primary">
-        <i class="fas fa-user-plus"></i> New Customer
-      </a>
-      <a routerLink="/accounts" class="btn btn-outline-success">
+      @if (authService.roles.includes('ADMIN')){
+        <a routerLink="/admin/new-customer" class="btn btn-outline-primary">
+          <i class="fas fa-user-plus"></i> New Customer
+        </a>
+        <a routerLink="/admin/customers" class="btn btn-outline-info">
+          <i class="fas fa-users"></i> Manage Customers
+        </a>
+        <a routerLink="/admin/insights" class="btn btn-outline-warning">
+          <i class="fas fa-chart-bar"></i> View Insights
+        </a>
+      }
+      <a routerLink="/admin/accounts" class="btn btn-outline-success">
         <i class="fas fa-credit-card"></i> View Accounts
-      </a>
-      <a routerLink="/customers" class="btn btn-outline-info">
-        <i class="fas fa-users"></i> Manage Customers
-      </a>
-      <a routerLink="/insights" class="btn btn-outline-warning">
-        <i class="fas fa-chart-bar"></i> View Insights
       </a>
     </div>
   </div>

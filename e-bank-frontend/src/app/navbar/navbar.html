@@ -17,29 +17,29 @@
         <i class="fas fa-credit-card me-2"></i> Accounts
       </a>
     </li>
-
-    <li class="nav-item mb-2">
-      <a class="nav-link text-white" routerLink="/admin/customers" routerLinkActive="active">
-        <i class="fas fa-users me-2"></i> Customers
-      </a>
-    </li>
-
-    <li class="nav-item mb-2">
-      <a class="nav-link text-white" routerLink="/admin/insights" routerLinkActive="active">
-        <i class="fas fa-chart-line me-2"></i> Insights
-      </a>
-    </li>
+    @if (authService.roles.includes('ADMIN')){
+      <li class="nav-item mb-2" >
+        <a class="nav-link text-white" routerLink="/admin/customers" routerLinkActive="active">
+          <i class="fas fa-users me-2"></i> Customers
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" routerLink="/admin/insights" routerLinkActive="active">
+          <i class="fas fa-chart-line me-2"></i> Insights
+        </a>
+      </li>
+    }
 
     <li class="nav-item mt-4 mb-1 fw-bold text-uppercase small">
       More
     </li>
-
-    <li class="nav-item mb-2 ms-2">
-      <a class="nav-link text-white" routerLink="/admin/new-customer" routerLinkActive="active">
-        <i class="fas fa-user-plus me-2"></i> New Customer
-      </a>
-    </li>
-
+    @if (authService.roles.includes('ADMIN')){
+      <li class="nav-item mb-2 ms-2">
+        <a class="nav-link text-white" routerLink="/admin/new-customer" routerLinkActive="active">
+          <i class="fas fa-user-plus me-2"></i> New Customer
+        </a>
+      </li>
+    }
     <li class="nav-item mb-2 ms-2">
       <a class="nav-link text-white" routerLink="/admin/profile" routerLinkActive="active">
         <i class="fas fa-user-circle me-2"></i> Profile
@@ -47,7 +47,7 @@
     </li>
 
     <li class="nav-item mb-2 ms-2">
-      <a class="nav-link text-white" routerLink="/admin/logout" routerLinkActive="active">
+      <a class="nav-link text-white" (click)="handleLogout()">
         <i class="fas fa-sign-out-alt me-2"></i> Logout
       </a>
     </li>

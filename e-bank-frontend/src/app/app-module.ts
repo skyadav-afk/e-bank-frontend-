@@ -15,6 +15,7 @@ import {AppHttpInterceptor} from './interceptors/app-http-interceptor';
 import {RouterModule} from '@angular/router';
 import {Login} from './login/login';
 import {AdminTemplate} from './admin-template/admin-template';
+import { NotAuthorized } from './not-authorized/not-authorized';
 
 
 
@@ -28,7 +29,8 @@ import {AdminTemplate} from './admin-template/admin-template';
     NewCustomer,
     CustomerAccounts,
     Login,
-    AdminTemplate
+    AdminTemplate,
+    NotAuthorized
   ],
   imports: [
     BrowserModule,
