@@ -2,8 +2,6 @@
 
 This is the frontend for the **E-Bank Management System**, a modern e-banking application built with **Angular**. It connects to a Spring Boot REST API backend to provide comprehensive customer and account management features.
 
-> ⚠️ This frontend is a **Work In Progress**. Features like the **Insights dashboard (charts/analytics)** and **Authentication** are still being developed.
-
 ---
 
 ## 🔗 Backend Repository
@@ -43,27 +41,35 @@ Make sure to run the backend first before launching the frontend.
 
 ---
 
-## 🔄 Work In Progress
+## 🛡️ Security
 
-- **📊 Insights Page (`InsightsComponent`)**
-  - Will display charts and analytics (bar, pie, line)
+### 🧩 Guards
 
-- **🔐 Authentication**
-  - Login, session handling, JWT token management (planned)
+| Guard                 | Purpose                                |
+|----------------------|----------------------------------------|
+| `authenticationGuard`| Checks if user is authenticated        |
+| `authorizationGuard` | Checks if user has `ADMIN` role        |
+
+### 🛡️ Interceptor
+
+| File                          | Purpose                                                  |
+|-------------------------------|----------------------------------------------------------|
+| `AppHttpInterceptor`          | Adds JWT to requests, handles 401 errors globally       |
 
 ---
 
-## 🌐 Routing
+## 🌐 Routing Overview
 
-| Route                     | Component                  | Description                                 |
-|---------------------------|----------------------------|---------------------------------------------|
-| `/`                       | `HomeComponent`            | Landing page                                |
-| `/customers`              | `CustomersComponent`       | List of customers                           |
-| `/new-customer`           | `NewCustomerComponent`     | Add new customer                            |
-| `modal popup (no route)`  | `UpdateCustomerComponent`  | Edit customer (in-place modal)              |
-| `/accounts`               | `AccountsComponent`        | View all accounts and operations            |
-| `/customer-accounts/:id`  | `CustomerAccountsComponent`| Accounts for a specific customer            |
-| `/insights`               | `InsightsComponent`        | (WIP) Charts and data visualizations        |
+| Route                         | Component                  | Purpose                                       |
+|------------------------------|----------------------------|-----------------------------------------------|
+| `/`                           | `HomeComponent`            | Public landing page                           |
+| `/login`                      | `LoginComponent`           | User login                                    |
+| `/signup`                     | `SignupComponent`          | User registration                             |
+| `/admin/home`                | `AdminHomeComponent`       | Admin dashboard (protected)                   |
+| `/admin/customers`           | `CustomersComponent`       | Manage customers (admin only)                 |
+| `/admin/accounts`            | `AccountsComponent`        | View all accounts                             |
+| `/admin/profile`             | `ProfileComponent`         | View logged-in user's profile + accounts      |
+| `/admin/notAuthorized`       | `NotAuthorizedComponent`   | Unauthorized access message                   |
 
 ---
 
@@ -82,9 +88,10 @@ Located in `model/`, includes:
 |--------------|--------------------------------|
 | Frontend     | Angular                        |
 | Backend      | Spring Boot (REST API)         |
-| UI Framework | Bootstrap, FontAwesome         |
-| Charts       | *(Planned)* Chart.js / ng2-charts |
-| HTTP Client  | Angular `HttpClient`           |
+| Auth         | JWT + Angular Guards           |
+| Styling      | Bootstrap, FontAwesome         |
+| Charts       | *(WIP)* Chart.js / ng2-charts  |
+| State        | Services + Observables         |
 
 ---
 
@@ -132,3 +139,9 @@ Make sure the backend is running on the same port (8085) or update the host acco
 
 YOUHAD Ayoub
 GitHub: @YOUHAD08
+
+## ✅ TODOs
+
+---
+- Forgot password / password reset
+- Notification/toast integration
