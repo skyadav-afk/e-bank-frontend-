@@ -11,6 +11,7 @@ import {AdminTemplate} from './admin-template/admin-template';
 import {authenticationGuard} from './guards/authentication-guard';
 import {authorizationGuard} from './guards/authorization-guard';
 import {NotAuthorized} from './not-authorized/not-authorized';
+import {Profile} from './profile/profile';
 
 const routes: Routes = [
 
@@ -25,6 +26,7 @@ const routes: Routes = [
       { path: 'update-customer/:id', component: NewCustomer,canActivate: [authorizationGuard] , data: { role: "ADMIN" }},
       { path: 'insights', component: Insights,canActivate: [authorizationGuard] , data: { role: "ADMIN" }},
       { path: 'notAuthorized', component: NotAuthorized },
+      { path: 'profile', component: Profile},
     ]},
 ];
 

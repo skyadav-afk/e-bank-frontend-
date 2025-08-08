@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {jwtDecode} from 'jwt-decode';
 import {Router} from '@angular/router';
+import {CustomerModel} from '../model/customer.model';
+import {Observable} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -48,5 +50,9 @@ export class Auth {
       this.loadProfile({'access-token': token});
       this.router.navigateByUrl('/admin/home');
     }
+  }
+
+  public signup(customer: CustomerModel): Observable<CustomerModel> {
+    return this.http.post<CustomerModel>("http://localhost:8085/auth/signup",customer);
   }
 }

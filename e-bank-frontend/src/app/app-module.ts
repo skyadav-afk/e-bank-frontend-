@@ -16,6 +16,7 @@ import {RouterModule} from '@angular/router';
 import {Login} from './login/login';
 import {AdminTemplate} from './admin-template/admin-template';
 import { NotAuthorized } from './not-authorized/not-authorized';
+import { Profile } from './profile/profile';
 
 
 
@@ -30,7 +31,8 @@ import { NotAuthorized } from './not-authorized/not-authorized';
     CustomerAccounts,
     Login,
     AdminTemplate,
-    NotAuthorized
+    NotAuthorized,
+    Profile
   ],
   imports: [
     BrowserModule,

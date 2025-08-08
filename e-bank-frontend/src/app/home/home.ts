@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {Observable} from 'rxjs';
 import {CustomerModel} from '../model/customer.model';
 import {Customer} from '../services/customer';
@@ -7,6 +7,9 @@ import {AccountService} from '../services/account-service';
 import {OperationModel} from '../model/operation.model';
 import {OperationService} from '../services/operation-service';
 import {Auth} from '../services/auth';
+import * as _ from 'lodash';
+import {Chart, registerables} from 'chart.js';
+
 
 @Component({
   selector: 'app-home',
@@ -14,7 +17,7 @@ import {Auth} from '../services/auth';
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
-export class Home implements OnInit {
+export class Home implements OnInit , AfterViewInit{
 
   customers! : Observable<Array<CustomerModel>>
   accounts! : Observable<Array<AccountModel>>
@@ -42,7 +45,74 @@ export class Home implements OnInit {
 
       this.netRevenue = this.totalCredit - this.totalDebit;
     })
-
-
 }
+
+  ngAfterViewInit(): void {
+    Chart.register(...registerables);
+    this.numberOfOperationsOverTime();
+  }
+  numberOfOperationsOverTime() {
+    this.operationService.getAllOperations().subscribe((operations: OperationModel[]) => {
+      const groupedByDate = _.groupBy(operations, op => new Date(op.operationDate).toISOString().slice(0, 7));
+      const labels = Object.keys(groupedByDate).sort();
+
+      const operationsCount = labels.map(date => groupedByDate[date].length);
+
+      new Chart('operationsPerMonth', {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label:'Transactions',
+              data: operationsCount,
+              fill: true,
+              backgroundColor: 'rgba(153, 102, 255, 0.2)',
+              borderColor: 'rgba(153, 102, 255, 1)',
+              tension: 0.4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false, // Important for fixed height container
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top'
+            },
+            tooltip: {
+              mode: 'index',
+              intersect: false
+            }
+          },
+          interaction: {
+            mode: 'nearest',
+            axis: 'x',
+            intersect: false
+          },
+          scales: {
+            x: {
+              grid: {
+                display: false
+              },
+              title: {
+                display: true,
+                text: 'Month'
+              }
+            },
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: 'Number of Transactions '
+              }
+            }
+          }
+        }
+
+      });
+    });
+  }
+
 }

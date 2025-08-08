@@ -76,7 +76,7 @@ input {
   border-radius: 50px;
   padding: 10px 15px;
   margin: 8px 0;
-  width: 60%;
+  width: 50%;
 }
 
 .container {
@@ -216,4 +216,27 @@ input {
   margin: 0 5px;
   height: 40px;
   width: 40px;
+}
+select {
+  background-color: #DDDDDD;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 15px;
+  margin: 8px 0;
+  width: 50%;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font-size: 14px;
+  color: #333;
+}
+
+select:focus {
+  outline: none;
+}
+select {
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg width='10' height='5' viewBox='0 0 10 5' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l5 5 5-5z' fill='%23666'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 10px;
 }

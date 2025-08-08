@@ -20,8 +20,7 @@ export class Customer {
   public saveCustomer(customer: CustomerModel): Observable<CustomerModel> {
     return this.http.post<CustomerModel>(environment.backendHost+"/customer",customer);
   }
-
-  public deleteCustomer(id: number) {
+  public deleteCustomer(id: number | undefined) {
     return this.http.delete(environment.backendHost+"/customer/"+ id);
   }
 
@@ -31,5 +30,9 @@ export class Customer {
 
   getCustomerById(id: number) {
     return this.http.get<CustomerModel>(environment.backendHost + "/customer/" + id);
+  }
+
+  getCustomerByName(name: string) : Observable<CustomerModel> {
+    return this.http.get<CustomerModel>(environment.backendHost+"/customer/search?name="+name);
   }
 }

@@ -1,0 +1,62 @@
+<div class="profile-container">
+  <!-- 🟦 Customer Profile Card -->
+  <div class="profile-card">
+    <div class="initials-badge">
+      {{ customer?.name[0] | uppercase }}
+    </div>
+    <div class="profile-details">
+      <h2>{{ customer?.name }}</h2>
+      <p><strong>Email:</strong> {{ customer?.email }}</p>
+      <p><strong>City:</strong> {{ customer?.city }}</p>
+      <p><strong>Role:</strong> {{ customer?.roles }}</p>
+    </div>
+  </div>
+
+  <!-- 💼 Accounts Section -->
+  <div class="accounts-section">
+    <h2>Accounts Overview</h2>
+    <table *ngIf="accounts?.length > 0; else noAccounts">
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Status</th>
+        <th>Type</th>
+        <th>Balance</th>
+        <th>Overdraft</th>
+        <th>Interest Rate</th>
+        <th>Created At</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let acc of accounts">
+        <td>{{ acc.id }}</td>
+
+        <!-- 🔵 Status Badge with Dynamic Color -->
+        <td>
+            <span class="status-pill"
+                  [ngClass]="{
+                    'status-active': acc.status === 'ACTIVE',
+                    'status-blocked': acc.status === 'BLOCKED',
+                    'status-pending': acc.status === 'PENDING'
+                  }">
+              {{ acc.status }}
+            </span>
+        </td>
+
+        <td>{{ acc.accountType }}</td>
+
+        <!-- 💰 Colored Balance and Overdraft -->
+        <td class="money-positive">{{ acc.balance | number:'1.2-2' }}</td>
+        <td class="money-negative">{{ acc.overdraft | number:'1.2-2' }}</td>
+
+        <td>{{ acc.interestRate | number:'1.2-2' }}%</td>
+        <td>{{ acc.createdAt | date:'mediumDate' }}</td>
+      </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noAccounts>
+      <p class="no-accounts">No accounts available for this customer.</p>
+    </ng-template>
+  </div>
+</div>
