@@ -29,7 +29,7 @@ export class Customer {
   }
 
   getCustomerById(id: number) {
-    return this.http.get<CustomerModel>(environment.backendHost + "/customer/details/" + id);
+    return this.http.get<CustomerModel>(environment.backendHost + "/customer/profile/" + id);
   }
 
   getCustomerByName(name: string) : Observable<CustomerModel> {
