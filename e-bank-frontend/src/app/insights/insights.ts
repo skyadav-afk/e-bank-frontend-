@@ -69,7 +69,6 @@ export class Insights implements AfterViewInit {
 
     // init map
     this.initMap();
-    this.loadCustomerMarkers();
   }
 
 
@@ -269,26 +268,4 @@ export class Insights implements AfterViewInit {
       attribution: '© OpenStreetMap contributors'
     }).addTo(this.map);
   }
-  private loadCustomerMarkers(): void {
-    this.customerService.getCustomers().subscribe((customers: CustomerModel[]) => {
-      const grouped = customers.reduce((acc, customer) => {
-        acc[customer.city] = acc[customer.city] || [];
-        acc[customer.city].push(customer);
-        return acc;
-      }, {} as { [city: string]: CustomerModel[] });
-
-      Object.entries(grouped).forEach(([city, customerList]) => {
-        const coords = cityCoordinates[city];
-        if (!coords) return;
-
-        const popupContent = customerList
-          .map(c => `<strong>${c.name}</strong><br>${c.email}`)
-          .join('<hr>');
-
-        L.marker(coords).addTo(this.map!)
-          .bindPopup(`<h4>${city}</h4>${popupContent}`);
-      });
-    });
-  }
-
 }
